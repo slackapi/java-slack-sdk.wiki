@@ -125,13 +125,13 @@ Slack has many APIs to integrate.
 
 https://api.slack.com/methods
 
-This part expresses you how to do channel creation, posting a message to the channel and adding a reaction to the message.
-
-<img width="682" alt="screen shot 2016-07-10 at 17 34 41" src="https://cloud.githubusercontent.com/assets/19658/16712534/14892616-46c5-11e6-9397-54a3a2e572d3.png">
+This part expresses you how to do the following things:
 
 - Create a channel named `sandbox`
-- Post a message "Hello, World!"
+- Post a message `Hello World!`
 - Add a reaction to the message
+
+<img width="682" alt="screen shot 2016-07-10 at 17 34 41" src="https://cloud.githubusercontent.com/assets/19658/16712534/14892616-46c5-11e6-9397-54a3a2e572d3.png">
 
 ### Channel Creation
 
