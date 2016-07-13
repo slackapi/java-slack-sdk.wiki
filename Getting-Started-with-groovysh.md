@@ -1,4 +1,4 @@
-The [groovysh](http://www.groovy-lang.org/groovysh.html) is not a fresh tool but still the handiest way to eval Java code on the fly. You can get started with [jSlack](https://github.com/seratch/jslack) library on it.
+The [groovysh](http://www.groovy-lang.org/groovysh.html) is not a fresh tool but still the handiest way to eval Java code on the fly. Let's get started with [jSlack](https://github.com/seratch/jslack) library upon the platform.
 
 ## Prerequisites
 
@@ -7,9 +7,9 @@ jSlack depends on Java 8 APIs. If your JDK is a bit older, upgrade its version i
 - [Java SE 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 - [Groovy](http://www.groovy-lang.org/download.html)
 
-## Start groovysh
+## Invoking groovysh
 
-Let's start your groovysh. The JVM option `-Dorg.slf4j.simpleLogger.defaultLogLevel=debug` is optional (but it will help you a lot to debug your code). Simply `groovysh` works for you.
+Let's invoke your groovysh. The JVM option `-Dorg.slf4j.simpleLogger.defaultLogLevel=debug` is optional (but it will help you a lot to debug your code). Simply `groovysh` works for you.
 
 ```bash
 $ groovysh -Dorg.slf4j.simpleLogger.defaultLogLevel=debug
