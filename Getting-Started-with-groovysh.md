@@ -136,8 +136,8 @@ This part expresses you how to do the following things:
 ### Channel Creation
 
 ```groovy
-import com.github.seratch.jslack.api.methods.request.channels.*
-import com.github.seratch.jslack.api.methods.response.channels.*
+:i com.github.seratch.jslack.api.methods.request.channels.*
+:i com.github.seratch.jslack.api.methods.response.channels.*
 
 // Bots' API token
 token = System.getenv("SLACK_BOT_API_TOKEN")
@@ -199,8 +199,8 @@ X-Amz-Cf-Id: t61RnPiWTrcm6xTK-twVT1ybXuDvfQU3uNJMx2NHA9E0qacR-TWxYA==
 // example: C1QAUT999, different from human readable channel name
 channelId = response.getChannel().getId()
 
-import com.github.seratch.jslack.api.methods.request.chat.*
-import com.github.seratch.jslack.api.methods.response.chat.*
+:i com.github.seratch.jslack.api.methods.request.chat.*
+:i com.github.seratch.jslack.api.methods.response.chat.*
 
 request = ChatPostMessageRequest.builder().
   token(token).channel(channelId).text("Hello World!").
