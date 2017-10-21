@@ -6,8 +6,9 @@ jSlack depends on Java 8 APIs. If your JDK is a bit older, upgrade its version i
 
 - [Java SE 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 - [Groovy](http://www.groovy-lang.org/download.html)
+  - If you're a macOS user, just run `brew install groovy`
 
-## Starting groovysh
+## Start groovysh
 
 Let's invoke your groovysh. The JVM option `-Dorg.slf4j.simpleLogger.defaultLogLevel=debug` is optional (but it will help you a lot to debug your code). Simply `groovysh` works for you.
 
