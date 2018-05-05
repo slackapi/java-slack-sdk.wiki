@@ -2,9 +2,9 @@ The [groovysh](http://www.groovy-lang.org/groovysh.html) is not a fresh tool but
 
 ## Prerequisites
 
-jSlack depends on Java 8 APIs. If your JDK is a bit older, upgrade its version in advance.
+jSlack depends on Java 8+ APIs. If your JDK is a bit older, upgrade its version in advance.
 
-- [Java SE 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+- [Java SE 8+](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 - [Groovy](http://www.groovy-lang.org/download.html)
   - If you're a macOS user, just run `brew install groovy`
 
@@ -27,7 +27,7 @@ Groovy has a useful dependency management tool named [Grape](http://docs.groovy-
 ```groovy
 // resolve jslack library
 :i groovy.grape.Grape
-Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.0.13')
+Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.1.0')
 Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.25')
 ```
 
@@ -43,9 +43,9 @@ The following is a real output on my terminal.
 ```
 groovy:000> :i groovy.grape.Grape
 ===> groovy.grape.Grape
-groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.0.0')
+groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.1.0')
 ===> null
-groovy:000> Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.21')
+groovy:000> Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.25')
 ===> null
 groovy:000> :i com.github.seratch.jslack.*
 ===> groovy.grape.Grape, com.github.seratch.jslack.*
