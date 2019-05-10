@@ -27,7 +27,7 @@ Groovy has a useful dependency management tool named [Grape](http://docs.groovy-
 ```groovy
 // resolve jslack library
 :i groovy.grape.Grape
-Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.3.0')
+Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.5.7')
 Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.26')
 ```
 
@@ -43,7 +43,7 @@ The following is a real output on my terminal.
 ```
 groovy:000> :i groovy.grape.Grape
 ===> groovy.grape.Grape
-groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.3.0')
+groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.5.7')
 ===> null
 groovy:000> Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.26')
 ===> null
