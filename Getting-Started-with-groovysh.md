@@ -27,7 +27,7 @@ Groovy has a useful dependency management tool named [Grape](http://docs.groovy-
 ```groovy
 // resolve jslack library
 :i groovy.grape.Grape
-Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.6.0')
+Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.7.0')
 Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.26')
 ```
 
@@ -43,7 +43,7 @@ The following is a real output on my terminal.
 ```
 groovy:000> :i groovy.grape.Grape
 ===> groovy.grape.Grape
-groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.6.0')
+groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.7.0')
 ===> null
 groovy:000> Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.26')
 ===> null
@@ -137,11 +137,10 @@ This part expresses you how to do the following things:
 ### Channel Creation
 
 ```groovy
-// Bots' API token
-token = System.getenv("SLACK_BOT_API_TOKEN")
+token = System.getenv("SLACK_API_TOKEN")
 
 channelName = "sandbox" // human readable channel name
-response = slack.methods().channelsCreate { it.token(token).name(channelName).build() }
+response = slack.methods().channelsCreate { it.token(token).name(channelName) }
 
 // or
 /*
@@ -205,7 +204,7 @@ X-Amz-Cf-Id: t61RnPiWTrcm6xTK-twVT1ybXuDvfQU3uNJMx2NHA9E0qacR-TWxYA==
 // example: C1QAUT999, different from human readable channel name
 channelId = response.getChannel().getId()
 
-response = slack.methods().chatPostMessage { it.token(token).channel(channelId).text("Hello World!").build() }
+response = slack.methods().chatPostMessage { it.token(token).channel(channelId).text("Hello World!") }
 
 // or 
 /*
@@ -265,7 +264,7 @@ X-Amz-Cf-Id: mBsiUne6NO0asDEJKCtm9X2FbJuq6BlIFm-SuoEn2vdaBQRdYl6Jow==
 ```groovy
 timestamp = response.getMessage().getTs()
 
-response = slack.methods().reactionsAdd { it.token(token).name("smile").channel(channelId).timestamp(timestamp).build() }
+response = slack.methods().reactionsAdd { it.token(token).name("smile").channel(channelId).timestamp(timestamp) }
 
 // or
 /*
