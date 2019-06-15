@@ -27,7 +27,7 @@ Groovy has a useful dependency management tool named [Grape](http://docs.groovy-
 ```groovy
 // resolve jslack library
 :i groovy.grape.Grape
-Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.5.7')
+Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.6.0')
 Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.26')
 ```
 
@@ -43,7 +43,7 @@ The following is a real output on my terminal.
 ```
 groovy:000> :i groovy.grape.Grape
 ===> groovy.grape.Grape
-groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.5.7')
+groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.6.0')
 ===> null
 groovy:000> Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.26')
 ===> null
@@ -137,15 +137,20 @@ This part expresses you how to do the following things:
 ### Channel Creation
 
 ```groovy
-:i com.github.seratch.jslack.api.methods.request.channels.*
-:i com.github.seratch.jslack.api.methods.response.channels.*
-
 // Bots' API token
 token = System.getenv("SLACK_BOT_API_TOKEN")
 
 channelName = "sandbox" // human readable channel name
+response = slack.methods().channelsCreate { it.token(token).name(channelName).build() }
+
+// or
+/*
+:i com.github.seratch.jslack.api.methods.request.channels.*
+:i com.github.seratch.jslack.api.methods.response.channels.*
+
 request = ChannelsCreateRequest.builder().token(token).name(channelName).build()
 response = slack.methods().channelsCreate(request)
+*/
 
 // example: C1QAUT999, different from human readable channel name
 channelId = response.getChannel().getId()
@@ -200,14 +205,18 @@ X-Amz-Cf-Id: t61RnPiWTrcm6xTK-twVT1ybXuDvfQU3uNJMx2NHA9E0qacR-TWxYA==
 // example: C1QAUT999, different from human readable channel name
 channelId = response.getChannel().getId()
 
+response = slack.methods().chatPostMessage { it.token(token).channel(channelId).text("Hello World!").build() }
+
+// or 
+/*
 :i com.github.seratch.jslack.api.methods.request.chat.*
 :i com.github.seratch.jslack.api.methods.response.chat.*
 
 request = ChatPostMessageRequest.builder().
   token(token).channel(channelId).text("Hello World!").
   build()
-
 response = slack.methods().chatPostMessage(request)
+*/
 ```
 
 The following is a real output on my terminal (some are masked).
@@ -256,6 +265,10 @@ X-Amz-Cf-Id: mBsiUne6NO0asDEJKCtm9X2FbJuq6BlIFm-SuoEn2vdaBQRdYl6Jow==
 ```groovy
 timestamp = response.getMessage().getTs()
 
+response = slack.methods().reactionsAdd { it.token(token).name("smile").channel(channelId).timestamp(timestamp).build() }
+
+// or
+/*
 :i com.github.seratch.jslack.api.methods.request.reactions.*
 :i com.github.seratch.jslack.api.methods.response.reactions.*
 
@@ -264,6 +277,7 @@ request = ReactionsAddRequest.builder().
   build()
 
 response = slack.methods().reactionsAdd(request)
+*/
 ```
 
 The following is a real output on my terminal (some are masked).
