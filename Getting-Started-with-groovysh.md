@@ -27,8 +27,8 @@ Groovy has a useful dependency management tool named [Grape](http://docs.groovy-
 ```groovy
 // resolve jslack library
 :i groovy.grape.Grape
-Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.7.6')
-Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.26')
+Grape.grab(group:'com.github.seratch', module:'jslack', version:'2.0.0')
+Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.28')
 ```
 
 `:i` is an alias for `import`. After the above code succeeded, you can import jslack classes.
@@ -43,9 +43,9 @@ The following is a real output on my terminal.
 ```
 groovy:000> :i groovy.grape.Grape
 ===> groovy.grape.Grape
-groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'1.7.6')
+groovy:000> Grape.grab(group:'com.github.seratch', module:'jslack', version:'2.0.0')
 ===> null
-groovy:000> Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.26')
+groovy:000> Grape.grab(group:'org.slf4j', module:'slf4j-simple', version:'1.7.28')
 ===> null
 groovy:000> :i com.github.seratch.jslack.*
 ===> groovy.grape.Grape, com.github.seratch.jslack.*
